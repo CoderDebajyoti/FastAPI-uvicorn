@@ -1,25 +1,19 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
 
 # Create FastAPI app
 app = FastAPI()
 
-# Pydantic model for POST requests
-class Item(BaseModel):
-    name: str
-    price: float
+# Create items 
+items = []
 
 # Root endpoint
 @app.get("/")
 def root():
-    return {"message": "Welcome to FastAPI!"}
+    return {"message": "Welcome"}
 
-# GET example
-@app.get("/items/{item_id}")
-def get_item(item_id: int, q: str = None):
-    return {"item_id": item_id, "query": q}
 
-# POST example
+# POST example to create an item
 @app.post("/items")
-def create_item(item: Item):
-    return {"message": "Item created successfully", "item": item}
+def create_item(item: str):
+    items.append(item)
+    return item
